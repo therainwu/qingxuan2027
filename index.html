@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 青宣 2A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: youth mission conference, warm and bold, not childish
+   IDEA a conference pass: Amis red field, the 2A mark as the badge emblem
+   PICTURE a large 2A emblem — Alpha (cross + α) joined to Ai (circuit nodes) by one line
+   COLOUR Amis red ground band, ink near-black, white, sun-yellow accent
+   TYPE Noto Sans TC 900 display + Noto Sans TC body
+   LAYOUT laptop: red band, title left, emblem right; phone: title, emblem, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17110f,#f4eeea);--soft:light-dark(#5b4f4b,#c9bcb6);--red:#c8102e;--red2:light-dark(#a10c24,#e0334f);--sun:#ffc72c;--panel:light-dark(#fbf3ef,#211a1c);--line:light-dark(#ead9d2,#3a2e30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;min-height:56px}
+nav b{font-weight:900;margin-right:auto;letter-spacing:.02em}
+nav .links{display:contents}
+nav a{text-decoration:none;font-size:15px;padding:8px 2px;opacity:.92}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.org{font-size:15px;opacity:.9;margin:0 0 10px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.01em;font-weight:900;margin:0 0 14px;text-wrap:balance}
+.theme{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 14px}
+.facts span{display:block;font-size:13px;opacity:.85}
+.facts strong{display:block;font-size:18px;line-height:1.3}
+.facts em{display:block;font-style:normal;margin-top:6px;font-size:14px;font-weight:700;color:var(--sun)}
+@media(max-width:1000px) and (min-width:701px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn.main{background:var(--sun);color:#1a1206}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn[aria-disabled=true]{cursor:default}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{font-size:14px;opacity:.88;margin:12px 0 0}
+.emblem{aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:900;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--soft);max-width:44em;margin:0 0 28px}
+.goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.goal div{background:var(--panel);border-radius:16px;padding:22px}
+.goal h3,.card h3{font-size:20px;margin:0 0 6px;font-weight:900}
+.goal p,.card p{margin:0;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:10px}
+.tag.ai{background:#17110f;color:var(--sun)}
+.talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.card .when{font-size:14px;color:var(--soft);margin:10px 0 0}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ws .code{font-weight:900;color:var(--red2);font-size:22px;line-height:1}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:5.5em repeat(3,minmax(0,1fr));gap:8px}
+.grid3 .hd{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;font-weight:900;font-size:17px}
+.grid3 .hd small{display:block;font-weight:500;font-size:14px;opacity:.9}
+.grid3 .slot{display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--red2);background:var(--bg);border-radius:12px;font-size:17px}
+.grid3 .cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grid3 .cell ul{margin:0;padding-left:1.1em}
+.grid3 .cell li{margin:2px 0}
+.grid3 .hl{font-weight:900;color:var(--red2)}
+.grid3 .meal{background:transparent;border:1px dashed var(--line);color:var(--soft);font-size:15px;padding:8px 14px}
+.grid3 .empty{color:var(--soft)}
+.grid3 .dl{display:none}
+@media(max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3 .slot,.grid3 .corner{display:none}.grid3 .dl{display:block;font-weight:900;color:var(--red2);font-size:14px;margin-bottom:4px}.grid3 .hd{margin-top:14px}}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin:0 0 12px;font-size:20px;font-weight:900}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+dt{color:var(--soft);white-space:nowrap}
+dd{margin:0;font-weight:500}
+.price{font-size:clamp(28px,3vw,36px);font-weight:900;color:var(--red2);white-space:nowrap}
+ol.tips{margin:0;padding-left:1.4em}
+ol.tips li{margin:6px 0}
+footer{background:#17110f;color:#f4eeea}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer h3{font-size:15px;margin:0 0 6px;color:var(--sun)}
+footer p{margin:0;font-size:15px}
+.small{font-size:13px;opacity:.75;margin-top:24px}
+@media(max-width:900px){.talks{grid-template-columns:repeat(2,minmax(0,1fr))}.ws{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero .wrap,.goal,.reg,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.emblem{max-width:340px}nav .links{display:none}}
+@media(max-width:480px){.talks,.ws{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<nav aria-label="主選單"><div class="wrap"><b>2027 青宣・2A</b><span class="links"><a href="#about">大會主題</a><a href="#talks">專講</a><a href="#workshops">工作坊</a><a href="#schedule">流程</a><a href="#register">報名</a><a href="#notes">注意事項</a></span></div></nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <p class="org">台灣基督長老教會 阿美三中</p>
+   <h1>2027 第六屆<br>青年宣教大會</h1>
+   <p class="theme">主題：2A（Alpha &amp; Ai）</p>
+   <ul class="facts">
+    <li><span>日期</span><strong>2/27（六）– 3/1（一）</strong><em>三天兩夜・228 連假</em></li>
+    <li><span>地點</span><strong>玉山神學院</strong><em>住宿玉神會館</em></li>
+    <li><span>對象</span><strong>國中～高中學生</strong><em>3/1 補假，不用請假</em></li>
+   </ul>
+   <div class="btns">
+    <a class="btn main" id="regBtn" href="#register" aria-disabled="true">報名表單即將開放</a>
+    <a class="btn ghost" href="#schedule">看三天流程</a>
+   </div>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="2A 大會標誌：十字與 Alpha、電路節點與 Ai">
+   <circle cx="200" cy="200" r="186" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+   <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="4 8"/>
+   <g id="nodes"></g>
+   <rect x="183" y="58" width="34" height="200" rx="6" fill="#fff"/>
+   <rect x="128" y="108" width="144" height="34" rx="6" fill="#fff"/>
+   <text x="200" y="336" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="88" fill="#fff" letter-spacing="2">2A</text>
+   <text x="96" y="96" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="34" fill="#ffc72c">Alpha</text>
+   <text x="306" y="96" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="38" fill="#ffc72c">Ai</text>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <h2>成為生命中有福音、有 Ai 素養的人</h2>
+  <p class="lead">這次大會用兩個 A 串起三天：先認識福音，再學會在 AI 時代分辨與判斷，最後把兩者收在同一個生命裡，被差遣回到各自的教會與校園。</p>
+  <div class="goal">
+   <div><span class="tag">Alpha</span><h3>認識福音</h3><p>兩場「Alpha 福音」專講與小組討論，在生命中回應福音。</p></div>
+   <div><span class="tag ai">Ai</span><h3>會分辨、會判斷</h3><p>兩場「Ai」專講與實作，面對人工智慧不被牽著走。</p></div>
+   <div><span class="tag" style="background:var(--sun);color:#1a1206">2A 合流</span><h3>回應與差遣</h3><p>最後一天的回應與立志時間，接著差遣禮拜。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="talks">
+ <div class="wrap">
+  <h2>四場專講</h2>
+  <p class="lead">每場專講後都有小組時間：先自己想，再一起討論。講員陸續公布。</p>
+  <div class="talks" id="talkList"></div>
+ </div>
+</section>
+
+<section class="band" id="workshops">
+ <div class="wrap">
+  <h2>工作坊與動態體驗</h2>
+  <p class="lead">第二天上午是靜態工作坊，下午是動態體驗；最後一天每個小組都有上台的成果表演時段。工作坊主題籌備中，最後以報名時公告為準。</p>
+  <div class="ws" id="wsList"></div>
+  <h3 style="font-size:22px;font-weight:900;margin:36px 0 14px">下午動態體驗</h3>
+  <div class="two">
+   <div class="card"><span class="tag">體驗＋成果表演</span><h3>街舞</h3><p>基礎舞蹈體驗，最後一天上台表演。</p></div>
+   <div class="card"><span class="tag">體驗＋成果表演</span><h3>青宣好聲音</h3><p>歌唱技巧體驗，最後一天上台表演。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="schedule">
+ <div class="wrap">
+  <h2>三天流程</h2>
+  <p class="lead">暫定流程，正式版本以行前通知為準。</p>
+  <div class="grid3" id="grid3"></div>
+ </div>
+</section>
+
+<section class="band" id="register">
+ <div class="wrap">
+  <h2>報名資訊</h2>
+  <p class="lead">繳費完成才算報名成功；不開放現場報名。鼓勵教會全額補助學員報名費。</p>
+  <div class="reg">
+   <div class="box">
+    <h3>費用</h3>
+    <p style="margin:0 0 6px"><span class="price">NT$2,000</span>／人</p>
+    <p style="margin:0 0 14px">早鳥價 <strong>NT$1,500</strong>（早鳥截止日即將公布）</p>
+    <dl>
+     <dt>報名方式</dt><dd>線上報名表單（即將開放）</dd>
+     <dt>報名截止</dt><dd>即將公布</dd>
+     <dt>退費</dt><dd>非不可抗拒之因素不退費，可更換報名人</dd>
+    </dl>
+   </div>
+   <div class="box">
+    <h3>匯款帳戶</h3>
+    <dl>
+     <dt>戶名</dt><dd>花蓮縣阿汎全人關懷協會</dd>
+     <dt>帳號</dt><dd>即將公布</dd>
+     <dt>備註</dt><dd>請註明「青宣報名費」與教會名稱</dd>
+    </dl>
+    <p style="margin:16px 0 0;color:var(--soft)">未滿 18 歲的學員，請一併繳交家長同意書。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="notes">
+ <div class="wrap two">
+  <div>
+   <h2>注意事項</h2>
+   <ol class="tips">
+    <li>住宿玉神會館，男女分樓層；請自備盥洗用品、個人藥品與保暖衣物。</li>
+    <li>為響應環保，請自備水杯（壺）。</li>
+    <li>未滿 18 歲的學員，請務必繳交家長同意書。</li>
+    <li>活動期間請遵守大會作息與住宿規定，聽從值星與輔導同工安排。</li>
+    <li>交通與接駁方式即將公布。</li>
+   </ol>
+  </div>
+  <div class="box">
+   <span class="tag ai">籌備中</span>
+   <h3>大會 AI 助理</h3>
+   <p style="margin:0;color:var(--soft)">我們正在準備一位大會 AI 助理：聽完專講後，可以用它整理講員的重點、繼續反思與回應。使用方式會在大會前公布。</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div><h3>主辦單位</h3><p>花蓮縣阿汎全人關懷協會</p></div>
+  <div><h3>承辦單位</h3><p>台灣基督長老教會 阿美中會、東美中會、西美中會 青年校園事工部</p></div>
+  <div><h3>補助單位</h3><p>原住民族委員會、花蓮縣政府</p></div>
+ </div>
+ <div class="wrap"><p class="small">本頁為籌備中版本，講員、報名連結、帳號與截止日將陸續更新。聯絡窗口即將公布。<br>最後更新：2026/12/2</p></div>
+</footer>
+
+<script>
+{
+const REG_URL = ""; // Google 表單連結，開放後填入
+const talks=[
+ {n:"專講一",t:"Alpha 福音（一）",k:"Alpha",w:"第一天 2/27（六）19:30"},
+ {n:"專講二",t:"Alpha 福音（二）",k:"Alpha",w:"第二天 2/28（日）09:30"},
+ {n:"專講三",t:"Ai（一）",k:"Ai",w:"第二天 2/28（日）19:30"},
+ {n:"專講四",t:"Ai（二）",k:"Ai",w:"第三天 3/1（一）09:30"}
+];
+const ws=[
+ ["A","敬拜服事訓練"],["B","家庭溝通訓練"],["C","情緒管理訓練"],
+ ["D","領袖裝備訓練"],["E","Ai 實作"],["F","Alpha 福音分享"]
+];
+const plan=[
+ {l:"第一天",sub:"2/27（六）",meal:["","","18:00"],am:[],pm:["13:00 報到","開會禮拜","小組：建立關係","入住玉神會館"],ev:["敬拜讚美","*專講一：Alpha 福音（一）","小組分享與晚禱"]},
+ {l:"第二天",sub:"2/28（日）",meal:["07:30","12:00","18:00"],am:["小組晨禱","敬拜讚美","*專講二：Alpha 福音（二）","工作坊（靜態）"],pm:["動態體驗：街舞・青宣好聲音","小組時間"],ev:["敬拜讚美","*專講三：Ai（一）","成果表演練習","小組分享與晚禱"]},
+ {l:"第三天",sub:"3/1（一，補假）",meal:["07:30","12:30",""],am:["小組晨禱","敬拜讚美","*專講四：Ai（二）","成果表演","*2A 合流：回應與立志"],pm:["差遣禮拜","午餐後賦歸"],ev:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("talkList").innerHTML=talks.map(x=>`<div class="card"><span class="tag ${x.k==="Ai"?"ai":""}">${esc(x.n)}</span><h3>${esc(x.t)}</h3><p>講員即將公布</p><p class="when">${esc(x.w)}</p></div>`).join("");
+document.getElementById("wsList").innerHTML=ws.map(([c,t])=>`<div class="card"><div class="code">${esc(c)}</div><h3 style="margin-top:8px">${esc(t)}</h3><p>講師即將公布</p></div>`).join("");
+const slots=["上午","下午","晚上"];
+const item=x=>x.startsWith("*")?`<li class="hl">${esc(x.slice(1))}</li>`:`<li>${esc(x)}</li>`;
+const cell=(arr,slot)=>arr.length?`<div class="cell"><span class="dl">${slot}</span><ul>${arr.map(item).join("")}</ul></div>`:`<div class="cell empty"><span class="dl">${slot}</span>—</div>`;
+// 每個欄位依照每天排列，手機版自然變成一天一疊
+let html='<div class="corner"></div>'+plan.map(d=>`<div class="hd">${esc(d.l)}<small>${esc(d.sub)}</small></div>`).join("");
+const meal=(t,n)=>`<div class="cell meal">${t?esc(n+" "+t):"—"}</div>`;
+const cols=plan.map(d=>[meal(d.meal[0],"早餐"),cell(d.am,"上午"),meal(d.meal[1],"午餐"),cell(d.pm,"下午"),meal(d.meal[2],"晚餐"),cell(d.ev,"晚上")]);
+// 桌機：依列輸出；手機：靠 order 排成一天一疊
+const rowsLabel=["早餐","上午","午餐","下午","晚餐","晚上"];
+for(let r=0;r<6;r++){html+=`<div class="slot">${rowsLabel[r]}</div>`+cols.map(c=>c[r]).join("");}
+const g3=document.getElementById("grid3");g3.innerHTML=html;
+const mq=window.matchMedia("(max-width:640px)");
+const reorder=()=>{const kids=[...g3.children];kids.forEach(k=>k.style.order="");if(mq.matches){/* header i at order i*10, its cells after */const hds=kids.filter(k=>k.classList.contains("hd"));hds.forEach((h,i)=>h.style.order=i*10);let idx=0;kids.forEach(k=>{if(k.classList.contains("cell")){const col=idx%3,row=Math.floor(idx/3);k.style.order=col*10+row+1;idx++;}});}};
+reorder();mq.addEventListener?.("change",reorder);
+const g=document.getElementById("nodes");
+const pts=[[48,170],[62,236],[96,288],[304,288],[338,236],[352,170]];
+g.innerHTML=pts.map(([x,y],i)=>{if(i===2||i===5)return "";const [a,b]=pts[i+1];return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="rgba(255,255,255,.45)" stroke-width="2"/>`}).join("")+pts.map(([x,y],i)=>`<circle class="${i%3===0?"pulse":""}" cx="${x}" cy="${y}" r="7" fill="${i%2?"#ffc72c":"#fff"}"/>`).join("");
+const btn=document.getElementById("regBtn");
+if(REG_URL){btn.href=REG_URL;btn.textContent="立即報名";btn.removeAttribute("aria-disabled");}
+}
+</script>
+</body>
+</html>
