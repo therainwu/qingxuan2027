@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 青宣 2A</title>
+<title>2027 青宣｜人生只有一次的話</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: youth mission conference, warm and bold, not childish
-   IDEA a conference pass: Amis red field, the 2A mark as the badge emblem
-   PICTURE a large 2A emblem — Alpha (cross + α) joined to Ai (circuit nodes) by one line
+   IDEA a conference pass: Amis red field, the theme mark as the badge emblem
+   PICTURE a large emblem — cross with connected nodes, theme words 「人生只有一次的話」 below
    COLOUR Amis red ground band, ink near-black, white, sun-yellow accent
    TYPE Noto Sans TC 900 display + Noto Sans TC body
    LAYOUT laptop: red band, title left, emblem right; phone: title, emblem, button */
@@ -85,6 +85,28 @@ dd{margin:0;font-weight:500}
 .price{font-size:clamp(28px,3vw,36px);font-weight:900;color:var(--red2);white-space:nowrap}
 ol.tips{margin:0;padding-left:1.4em}
 ol.tips li{margin:6px 0}
+.intro{max-width:44em;margin:0 0 18px;font-size:17px}
+.intro p{margin:0 0 10px}
+.intro strong{color:var(--red2);font-weight:900}
+.talk-no{font-size:13px;color:var(--soft);margin:0 0 4px !important}
+.card .q{color:var(--ink);font-weight:500;margin:6px 0 10px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:28px 0 0}
+.btn.big{min-height:56px;padding:0 30px;font-size:18px;box-shadow:0 4px 0 #b8860b}
+.remind{margin:0;flex:1 1 18em;font-weight:700;color:var(--red2)}
+.form-embed{display:block;width:100%;height:1400px;margin-top:24px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.roster{border-top:1px solid var(--line)}
+.count{font-size:20px;font-weight:700;margin:0 0 18px}
+.count b{font-size:28px;color:var(--red2)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{background:var(--red);color:#fff;text-align:left;padding:10px 14px;white-space:nowrap}
+.tbl td{padding:10px 14px;border-top:1px solid var(--line)}
+.tbl tbody tr:nth-child(even){background:var(--panel)}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.st.paid{background:#1f7a3a;color:#fff}
+.st.unpaid{background:var(--sun);color:#1a1206}
+@media(max-width:700px){.form-embed{display:none}.btn.big{width:100%}}
+@media(max-width:480px){.tbl{font-size:14px}.tbl th,.tbl td{padding:8px 10px}.st{font-size:13px;padding:2px 8px}}
 footer{background:#17110f;color:#f4eeea}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 footer h3{font-size:15px;margin:0 0 6px;color:var(--sun)}
@@ -97,14 +119,14 @@ footer p{margin:0;font-size:15px}
 </style>
 </head>
 <body>
-<nav aria-label="主選單"><div class="wrap"><b>2027 青宣・2A</b><span class="links"><a href="#about">大會主題</a><a href="#talks">專講</a><a href="#workshops">工作坊</a><a href="#schedule">流程</a><a href="#register">報名</a><a href="#notes">注意事項</a></span></div></nav>
+<nav aria-label="主選單"><div class="wrap"><b>2027 青宣</b><span class="links"><a href="#about">大會主題</a><a href="#talks">專講</a><a href="#workshops">工作坊</a><a href="#schedule">流程</a><a href="#register">報名</a><a href="#roster">報名名單</a><a href="#notes">注意事項</a></span></div></nav>
 
 <header class="hero band">
  <div class="wrap">
   <div>
    <p class="org">台灣基督長老教會 阿美三中</p>
    <h1>2027 第六屆<br>青年宣教大會</h1>
-   <p class="theme">主題：2A（Alpha &amp; Ai）</p>
+   <p class="theme">主題：人生只有一次的話</p>
    <ul class="facts">
     <li><span>日期</span><strong>2/27（六）– 3/1（一）</strong><em>三天兩夜・228 連假</em></li>
     <li><span>地點</span><strong>玉山神學院</strong><em>住宿玉神會館</em></li>
@@ -115,27 +137,25 @@ footer p{margin:0;font-size:15px}
     <a class="btn ghost" href="#schedule">看三天流程</a>
    </div>
   </div>
-  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="2A 大會標誌：十字與 Alpha、電路節點與 Ai">
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="大會標誌：十字與相連的圓點，下方寫著「人生只有一次的話」">
    <circle cx="200" cy="200" r="186" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
    <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="4 8"/>
    <g id="nodes"></g>
    <rect x="183" y="58" width="34" height="200" rx="6" fill="#fff"/>
    <rect x="128" y="108" width="144" height="34" rx="6" fill="#fff"/>
-   <text x="200" y="336" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="88" fill="#fff" letter-spacing="2">2A</text>
-   <text x="96" y="96" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="34" fill="#ffc72c">Alpha</text>
-   <text x="306" y="96" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="38" fill="#ffc72c">Ai</text>
+   <text x="200" y="322" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="32" fill="#fff" letter-spacing="2">人生只有一次的話</text>
   </svg>
  </div>
 </header>
 
 <section class="band" id="about">
  <div class="wrap">
-  <h2>成為生命中有福音、有 Ai 素養的人</h2>
-  <p class="lead">這次大會用兩個 A 串起三天：先認識福音，再學會在 AI 時代分辨與判斷，最後把兩者收在同一個生命裡，被差遣回到各自的教會與校園。</p>
+  <h2>你不是一個人，我們可以一起走。</h2>
+  <p class="lead">三天，我們一起面對四個人生問題，打開聖經，再被差遣回到教會與校園。</p>
   <div class="goal">
-   <div><span class="tag">Alpha</span><h3>認識福音</h3><p>兩場「Alpha 福音」專講與小組討論，在生命中回應福音。</p></div>
-   <div><span class="tag ai">Ai</span><h3>會分辨、會判斷</h3><p>兩場「Ai」專講與實作，面對人工智慧不被牽著走。</p></div>
-   <div><span class="tag" style="background:var(--sun);color:#1a1206">2A 合流</span><h3>回應與差遣</h3><p>最後一天的回應與立志時間，接著差遣禮拜。</p></div>
+   <div><span class="tag">①</span><h3>四個問題</h3><p>死亡・自由・孤獨・無意義感</p></div>
+   <div><span class="tag ai">②</span><h3>打開聖經</h3><p>看耶穌怎麼回應</p></div>
+   <div><span class="tag" style="background:var(--sun);color:#1a1206">③</span><h3>被差遣</h3><p>3/1 回到教會與校園</p></div>
   </div>
  </div>
 </section>
@@ -143,6 +163,12 @@ footer p{margin:0;font-size:15px}
 <section class="band alt" id="talks">
  <div class="wrap">
   <h2>四場專講</h2>
+  <div class="intro">
+   <p>人生只有一次，我要怎麼活？我真的自由嗎？為什麼在人群裡還是覺得孤單？努力了這麼多，然後呢？</p>
+   <p>這四個問題，每個人遲早都會碰到。AI 可以給你很多答案，卻不能替你做決定。</p>
+   <p>這次青宣，我們不急著給標準答案，而是邀請你一起打開聖經，看看耶穌怎麼回應這四個問題。</p>
+   <p><strong>你不是一個人，我們可以一起走。</strong></p>
+  </div>
   <p class="lead">每場專講後都有小組時間：先自己想，再一起討論。講員陸續公布。</p>
   <div class="talks" id="talkList"></div>
  </div>
@@ -172,14 +198,14 @@ footer p{margin:0;font-size:15px}
 <section class="band" id="register">
  <div class="wrap">
   <h2>報名資訊</h2>
-  <p class="lead">繳費完成才算報名成功；不開放現場報名。鼓勵教會全額補助學員報名費。</p>
+  <p class="lead">送出表單即報名成功；請於期限內完成繳費。不開放現場報名。鼓勵教會全額補助學員報名費。</p>
   <div class="reg">
    <div class="box">
     <h3>費用</h3>
     <p style="margin:0 0 6px"><span class="price">NT$2,000</span>／人</p>
     <p style="margin:0 0 14px">早鳥價 <strong>NT$1,500</strong>（早鳥截止日即將公布）</p>
     <dl>
-     <dt>報名方式</dt><dd>線上報名表單（即將開放）</dd>
+     <dt>報名方式</dt><dd>線上報名表單（已開放）</dd>
      <dt>報名截止</dt><dd>即將公布</dd>
      <dt>退費</dt><dd>非不可抗拒之因素不退費，可更換報名人</dd>
     </dl>
@@ -193,6 +219,24 @@ footer p{margin:0;font-size:15px}
     </dl>
     <p style="margin:16px 0 0;color:var(--soft)">未滿 18 歲的學員，請一併繳交家長同意書。</p>
    </div>
+  </div>
+  <div class="go">
+   <a class="btn main big" id="formBtn" href="#register" target="_blank" rel="noopener">開啟報名表單</a>
+   <p class="remind">看到『報名成功！』才算完成。滿 18 歲的同學按『繼續』後，還要再按一次『提交』。</p>
+  </div>
+  <iframe class="form-embed" id="formEmbed" title="青宣線上報名表單" loading="lazy"></iframe>
+ </div>
+</section>
+
+<section class="band roster" id="roster">
+ <div class="wrap">
+  <h2>報名名單</h2>
+  <p class="count" id="rosterCount" aria-live="polite">名單載入中…</p>
+  <div class="tbl-wrap" id="rosterBox" hidden>
+   <table class="tbl">
+    <thead><tr><th scope="col">姓名</th><th scope="col">身分證後 4 碼</th><th scope="col">狀態</th></tr></thead>
+    <tbody id="rosterBody"></tbody>
+   </table>
   </div>
  </div>
 </section>
@@ -223,29 +267,31 @@ footer p{margin:0;font-size:15px}
   <div><h3>承辦單位</h3><p>台灣基督長老教會 阿美中會、東美中會、西美中會 青年校園事工部</p></div>
   <div><h3>補助單位</h3><p>原住民族委員會、花蓮縣政府</p></div>
  </div>
- <div class="wrap"><p class="small">本頁為籌備中版本，講員、報名連結、帳號與截止日將陸續更新。聯絡窗口即將公布。<br>最後更新：2026/12/4</p></div>
+ <div class="wrap"><p class="small">本頁為籌備中版本，講員、帳號與截止日將陸續更新。聯絡窗口即將公布。<br>最後更新：2026/12/6</p></div>
 </footer>
 
 <script>
 {
-const REG_URL = ""; // Google 表單連結，開放後填入
+const REG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEUfRNgbyTODLvsc5JyNPiEZIrplSNOsF5z6kQOeZ-kKdEGg/viewform"; // Google 報名表單
+const LIST_URL = "https://script.google.com/macros/s/AKfycbxrrAJpkC0JDZgw_zYBjyquVt5IjYTzKtv66S6iJd2FOdaNojGO5RWDLDzDD6y17fwX/exec"; // 報名名單（只回傳遮名資料）
+// k＝命題標籤、t＝標題、q＝核心問題（皆為暫定）
 const talks=[
- {n:"專講一",t:"Alpha 福音（一）",k:"Alpha",w:"第一天 2/27（六）19:30"},
- {n:"專講二",t:"Alpha 福音（二）",k:"Alpha",w:"第二天 2/28（日）09:30"},
- {n:"專講三",t:"Ai（一）",k:"Ai",w:"第二天 2/28（日）19:30"},
- {n:"專講四",t:"Ai（二）",k:"Ai",w:"第三天 3/1（一）09:30"}
+ {n:"專講一",k:"死亡",t:"人生只有一次的話",q:"如果終點一定會來，今天的你，要為誰而活？",w:"第一天 2/27（六）19:30"},
+ {n:"專講二",k:"自由",t:"你要事奉誰？",q:"你以為自己很自由，其實你正被什麼牽著走？",w:"第二天 2/28（日）09:30"},
+ {n:"專講三",k:"孤獨",t:"你不是一個人",q:"當你最孤單的時候，你第一個想找的是誰，還是哪一個 App？",w:"第二天 2/28（日）19:30"},
+ {n:"專講四",k:"無意義感",t:"然後呢？",q:"考上好學校、被很多人按讚、賺到錢——然後呢？",w:"第三天 3/1（一）09:30"}
 ];
 const ws=[
  ["A","敬拜服事訓練"],["B","家庭溝通訓練"],["C","情緒管理訓練"],
  ["D","領袖裝備訓練"],["E","Ai 實作"],["F","Alpha 福音分享"]
 ];
 const plan=[
- {l:"第一天",sub:"2/27（六）",meal:["","","18:00"],am:[],pm:["13:00 報到","開會禮拜","小組：建立關係","入住玉神會館"],ev:["敬拜讚美","*專講一：Alpha 福音（一）","小組分享與晚禱"]},
- {l:"第二天",sub:"2/28（日）",meal:["07:30","12:00","18:00"],am:["小組晨禱","敬拜讚美","*專講二：Alpha 福音（二）","工作坊（靜態）"],pm:["動態體驗：街舞・青宣好聲音","小組時間"],ev:["敬拜讚美","*專講三：Ai（一）","成果表演練習","小組分享與晚禱"]},
- {l:"第三天",sub:"3/1（一，補假）",meal:["07:30","12:30",""],am:["小組晨禱","敬拜讚美","*專講四：Ai（二）","成果表演","*2A 合流：回應與立志"],pm:["差遣禮拜","午餐後賦歸"],ev:[]}
+ {l:"第一天",sub:"2/27（六）",meal:["","","18:00"],am:[],pm:["13:00 報到","開會禮拜","小組：建立關係","入住玉神會館"],ev:["敬拜讚美","*專講一：人生只有一次的話","小組分享與晚禱"]},
+ {l:"第二天",sub:"2/28（日）",meal:["07:30","12:00","18:00"],am:["小組晨禱","敬拜讚美","*專講二：你要事奉誰？","工作坊（靜態）"],pm:["動態體驗：街舞・青宣好聲音","小組時間"],ev:["敬拜讚美","*專講三：你不是一個人","成果表演練習","小組分享與晚禱"]},
+ {l:"第三天",sub:"3/1（一，補假）",meal:["07:30","12:30",""],am:["小組晨禱","敬拜讚美","*專講四：然後呢？","成果表演","*回應與立志"],pm:["差遣禮拜","午餐後賦歸"],ev:[]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("talkList").innerHTML=talks.map(x=>`<div class="card"><span class="tag ${x.k==="Ai"?"ai":""}">${esc(x.n)}</span><h3>${esc(x.t)}</h3><p>講員即將公布</p><p class="when">${esc(x.w)}</p></div>`).join("");
+document.getElementById("talkList").innerHTML=talks.map(x=>`<div class="card"><span class="tag">${esc(x.k)}</span><p class="talk-no">${esc(x.n)}・暫定</p><h3>${esc(x.t)}</h3><p class="q">${esc(x.q)}</p><p>講員即將公布</p><p class="when">${esc(x.w)}</p></div>`).join("");
 document.getElementById("wsList").innerHTML=ws.map(([c,t])=>`<div class="card"><div class="code">${esc(c)}</div><h3 style="margin-top:8px">${esc(t)}</h3><p>講師即將公布</p></div>`).join("");
 const slots=["上午","下午","晚上"];
 const item=x=>x.startsWith("*")?`<li class="hl">${esc(x.slice(1))}</li>`:`<li>${esc(x)}</li>`;
@@ -265,7 +311,27 @@ const g=document.getElementById("nodes");
 const pts=[[48,170],[62,236],[96,288],[304,288],[338,236],[352,170]];
 g.innerHTML=pts.map(([x,y],i)=>{if(i===2||i===5)return "";const [a,b]=pts[i+1];return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="rgba(255,255,255,.45)" stroke-width="2"/>`}).join("")+pts.map(([x,y],i)=>`<circle class="${i%3===0?"pulse":""}" cx="${x}" cy="${y}" r="7" fill="${i%2?"#ffc72c":"#fff"}"/>`).join("");
 const btn=document.getElementById("regBtn");
-if(REG_URL){btn.href=REG_URL;btn.textContent="立即報名";btn.removeAttribute("aria-disabled");}
+if(REG_URL){
+ btn.href=REG_URL;btn.textContent="立即報名";btn.removeAttribute("aria-disabled");btn.target="_blank";btn.rel="noopener";
+ document.getElementById("formBtn").href=REG_URL;
+ // 電腦版才嵌入表單；手機版不載入，只留按鈕
+ const fe=document.getElementById("formEmbed"),wide=window.matchMedia("(min-width:701px)");
+ const loadForm=()=>{if(wide.matches&&!fe.src)fe.src=REG_URL.replace(/viewform.*$/,"viewform?embedded=true");};
+ loadForm();wide.addEventListener?.("change",loadForm);
+}
+// 報名名單：讀取遮名資料
+const rCount=document.getElementById("rosterCount"),rBox=document.getElementById("rosterBox"),rBody=document.getElementById("rosterBody");
+const rFail=()=>{rCount.textContent="名單暫時無法載入，請稍後再試";rBox.hidden=true;};
+const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
+fetch(LIST_URL,{signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+ clearTimeout(timer);
+ if(!d||d.error||!Array.isArray(d.list))throw 0;
+ const n=Number(d.total)||d.list.length;
+ rCount.innerHTML=`目前報名人數：<b>${esc(n)}</b> 人`;
+ if(!d.list.length){rCount.innerHTML+="<br><small>目前還沒有人報名</small>";return;}
+ rBody.innerHTML=d.list.map(p=>{const paid=String(p.status).includes("已繳費");return `<tr><td>${esc(p.name)}</td><td>${esc(p.id4)}</td><td><span class="st ${paid?"paid":"unpaid"}">${esc(p.status)}</span></td></tr>`;}).join("");
+ rBox.hidden=false;
+}).catch(()=>{clearTimeout(timer);rFail();});
 }
 </script>
 </body>
