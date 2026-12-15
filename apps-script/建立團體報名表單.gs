@@ -211,6 +211,7 @@ function 建立報名表單() {
 
 
 // ===== 已經建好的表單，要改名稱或說明時：改上面的文字 → 選這個函式 → 執行 =====
+// ⚠ 程式只能寫純文字：執行後，表單說明裡手動加的粗體會消失，要到表單編輯頁重新加粗。
 function 更新表單文字() {
   const 觸發器 = ScriptApp.getProjectTriggers().filter(function (t) {
     return t.getHandlerFunction() === '自動拆名單';
