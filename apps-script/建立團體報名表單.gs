@@ -2,8 +2,10 @@
  * 2027 第六屆青年宣教大會 — 建立報名表單（個人＋團體，一張表最多 10 位）
  *
  * 【表單長這樣】
- *   第一頁：聯絡窗口（所屬教會、窗口姓名、窗口手機、公開同意）＋「這次報名幾位？」(1～10)
- *   選 3 位 → 直接跳到「還有 3 位要填」→「還有 2 位」→「最後 1 位」→ 送出
+ *   第一頁：個人報名還是團體報名？
+ *   個人 → 個人報名頁（所屬教會、個人資料、公開同意）→（未滿 18）監護人 → 送出
+ *   團體 → 聯絡窗口頁（所屬教會、窗口姓名、窗口手機、公開同意）＋「這次報名幾位？」(1～10)
+ *        選 3 位 → 直接跳到「還有 3 位要填」→「還有 2 位」→「最後 1 位」→ 送出
  *   每位報名者如果未滿 18 歲，會多一頁監護人資料，填完再接下一位。
  *   （做法：表單裡排好 10 格，選幾位就從倒數第幾格開始填，所以標題是倒數的。）
  *
@@ -52,15 +54,40 @@ function 建立報名表單() {
     Logger.log('（提醒）自動發布失敗，請到表單編輯頁右上角按「發布」。');
   }
   form.setConfirmationMessage(送出訊息);
-  form.setDescription('個人報名：人數選 1 位。教會團體報名：由聯絡窗口填，一張表最多 10 位，超過請再填一次。');
+  form.setDescription('自己報名選「個人」。教會團體報名選「團體」，由聯絡窗口填，一張表最多 10 位，超過請再填一次。');
 
   // 記下每一題的編號，之後拆名單用
-  const 編號 = { 窗口: {}, 格: [] };
+  const 編號 = { 個人: {}, 窗口: {}, 格: [] };
 
-  // ---------- 第一頁：聯絡窗口 ----------
+  // ---------- 第一頁：個人還是團體 ----------
+  const 方式題 = form.addMultipleChoiceItem().setTitle('報名方式').setRequired(true);
+
+  // ---------- 個人報名頁 ----------
+  const 個人頁 = form.addPageBreakItem().setTitle('個人報名');
+  const 人 = 編號.個人;
+  人.教會 = form.addTextItem().setTitle('所屬教會').setRequired(true).getId();
+  人.姓名 = form.addTextItem().setTitle('姓名').setRequired(true).getId();
+  人.性別 = form.addMultipleChoiceItem().setTitle('性別').setChoiceValues(['男', '女']).setRequired(true).getId();
+  人.生日 = form.addDateItem().setTitle('出生年月日').setIncludesYear(true).setRequired(true).getId();
+  人.身分證 = form.addTextItem().setTitle('身分證字號').setValidation(身分證檢查()).setRequired(true).getId();
+  人.電話 = form.addTextItem().setTitle('聯絡電話').setRequired(true).getId();
+  人.同意 = form.addCheckboxItem().setTitle('報名名單公開同意')
+    .setChoiceValues([同意文字_每位]).setRequired(true).getId();
+  const 個人滿18題 = form.addMultipleChoiceItem().setTitle('報名時是否已滿 18 歲？').setRequired(true);
+  人.滿18 = 個人滿18題.getId();
+  const 個人監護人頁 = form.addPageBreakItem().setTitle('監護人資料')
+    .setHelpText('未滿 18 歲的報名者，請填寫監護人資料。');
+  人.監姓名 = form.addTextItem().setTitle('監護人姓名').setRequired(true).getId();
+  人.監生日 = form.addDateItem().setTitle('監護人出生年月日').setIncludesYear(true).setRequired(true).getId();
+  人.監身分證 = form.addTextItem().setTitle('監護人身分證字號').setValidation(身分證檢查()).setRequired(true).getId();
+  人.監手機 = form.addTextItem().setTitle('監護人手機').setRequired(true).getId();
+
+  // ---------- 團體：聯絡窗口頁 ----------
+  const 窗口頁 = form.addPageBreakItem().setTitle('團體報名：聯絡窗口');
+  // 個人的監護人頁填完 → 直接送出（不要接到團體頁）
+  窗口頁.setGoToPage(FormApp.PageNavigationType.SUBMIT);
   編號.窗口.教會 = form.addTextItem().setTitle('所屬教會').setRequired(true).getId();
-  編號.窗口.姓名 = form.addTextItem().setTitle('聯絡窗口姓名')
-    .setHelpText('個人報名請填自己的名字').setRequired(true).getId();
+  編號.窗口.姓名 = form.addTextItem().setTitle('聯絡窗口姓名').setRequired(true).getId();
   編號.窗口.手機 = form.addTextItem().setTitle('聯絡窗口手機').setRequired(true).getId();
   if (同意方式 === '窗口') {
     編號.窗口.同意 = form.addCheckboxItem().setTitle('報名名單公開同意')
@@ -104,6 +131,14 @@ function 建立報名表單() {
   }
 
   // ---------- 設定跳頁 ----------
+  方式題.setChoices([
+    方式題.createChoice('個人（自己報名）', 個人頁),
+    方式題.createChoice('團體（教會聯絡窗口幫多位報名，最多 10 位）', 窗口頁)
+  ]);
+  個人滿18題.setChoices([
+    個人滿18題.createChoice('是', FormApp.PageNavigationType.SUBMIT),
+    個人滿18題.createChoice('否', 個人監護人頁)
+  ]);
   // 選 n 位 → 跳到第 (11-n) 格
   const 人數選項 = [];
   for (let n = 1; n <= 最多人數; n++) {
@@ -172,6 +207,15 @@ function 自動拆名單(e) {
   const 時間 = e.response.getTimestamp();
   const 窗口同意 = 取(編號.窗口.同意);
   const 新列 = [];
+  const 人 = 編號.個人;
+  if (取(人.姓名)) { // 個人報名：聯絡窗口就是自己
+    新列.push([
+      時間, 取(人.教會), 取(人.姓名), 取(人.電話),
+      取(人.姓名), 取(人.性別), 取(人.生日), 取(人.身分證).toUpperCase().replace(/\s/g, ''), 取(人.電話),
+      取(人.滿18), 取(人.監姓名), 取(人.監生日), 取(人.監身分證).toUpperCase().replace(/\s/g, ''), 取(人.監手機),
+      取(人.同意), ''
+    ]);
+  }
   編號.格.forEach(function (格) {
     if (!取(格.姓名)) return; // 這一格沒填 = 沒用到
     新列.push([
