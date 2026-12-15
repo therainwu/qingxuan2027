@@ -25,7 +25,27 @@
 
 // ===== 共用設定 =====
 const 最多人數 = 10;
-const 表單名稱 = '2027 第六屆青年宣教大會 報名表（個人／團體）';
+const 表單名稱 = '2027 第六屆青年宣教大會（青宣）報名表';
+
+// 表單最上面的說明（夏雨 12/15 定稿）
+const 表單說明 = [
+  '📝 報名前，請先準備好',
+  '・每位報名者的：身分證字號、出生年月日、電話',
+  '・未滿 18 歲的人，還要監護人的：姓名、出生年月日、身分證字號、手機',
+  '',
+  '👉 怎麼填（每人約 3～5 分鐘）',
+  '第 1 步｜選報名方式',
+  '　・個人：自己報名',
+  '　・團體：教會的聯絡窗口一次幫多人報名（最多 10 位，超過請再填一次）',
+  '第 2 步｜照著每一頁填，填完按「繼續」',
+  '第 3 步｜最後一頁按「提交」',
+  '',
+  '✅ 看到「報名成功！」才算完成',
+  '完成後，可以到青宣網站查看報名名單（只顯示遮名姓名、身分證後 4 碼）。',
+  '',
+  '💰 其他詳情請看青宣網站：',
+  'https://therainwu.github.io/qingxuan2027/'
+].join('\n');
 const 試算表名稱 = '2027 第六屆青年宣教大會 報名回應（個人／團體）';
 const 名單分頁 = '報名名單';
 const 送出訊息 = '報名成功！請回到青宣網站 https://therainwu.github.io/qingxuan2027/ 查看報名名單。';
@@ -54,7 +74,7 @@ function 建立報名表單() {
     Logger.log('（提醒）自動發布失敗，請到表單編輯頁右上角按「發布」。');
   }
   form.setConfirmationMessage(送出訊息);
-  form.setDescription('自己報名選「個人」。教會團體報名選「團體」，由聯絡窗口填，一張表最多 10 位，超過請再填一次。');
+  form.setDescription(表單說明);
 
   // 記下每一題的編號，之後拆名單用
   const 編號 = { 個人: {}, 窗口: {}, 格: [] };
@@ -187,6 +207,18 @@ function 建立報名表單() {
   Logger.log('表單編輯網址：' + form.getEditUrl());
   Logger.log('試算表網址：' + ss.getUrl());
   Logger.log('試算表編號（貼到名單程式的 SHEET_ID）：' + ss.getId());
+}
+
+
+// ===== 已經建好的表單，要改名稱或說明時：改上面的文字 → 選這個函式 → 執行 =====
+function 更新表單文字() {
+  const 觸發器 = ScriptApp.getProjectTriggers().filter(function (t) {
+    return t.getHandlerFunction() === '自動拆名單';
+  })[0];
+  if (!觸發器) throw new Error('找不到表單（自動拆名單的觸發器不見了）');
+  const form = FormApp.openById(觸發器.getTriggerSourceId());
+  form.setTitle(表單名稱).setDescription(表單說明);
+  Logger.log('✅ 已更新：' + form.getTitle());
 }
 
 
