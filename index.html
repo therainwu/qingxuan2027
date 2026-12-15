@@ -60,7 +60,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:900;margin:0 0 
 .talks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .card .when{font-size:14px;color:var(--soft);margin:10px 0 0}
-.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ws .code{font-weight:900;color:var(--red2);font-size:22px;line-height:1}
 .alt{background:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -153,7 +153,7 @@ footer p{margin:0;font-size:15px}
   <h2>你不是一個人，我們可以一起走。</h2>
   <p class="lead">三天，我們一起面對四個人生問題，打開聖經，再被差遣回到教會與校園。</p>
   <div class="goal">
-   <div><span class="tag">①</span><h3>四個問題</h3><p>死亡・自由・孤獨・無意義感</p></div>
+   <div><span class="tag">①</span><h3>四個問題</h3><p>孤獨・無意義感・死亡・自由</p></div>
    <div><span class="tag ai">②</span><h3>打開聖經</h3><p>看耶穌怎麼回應</p></div>
    <div><span class="tag" style="background:var(--sun);color:#1a1206">③</span><h3>被差遣</h3><p>3/1 回到教會與校園</p></div>
   </div>
@@ -177,12 +177,15 @@ footer p{margin:0;font-size:15px}
 <section class="band" id="workshops">
  <div class="wrap">
   <h2>工作坊與動態體驗</h2>
-  <p class="lead">第二天上午是靜態工作坊，下午是動態體驗；最後一天每個小組都有上台的成果表演時段。工作坊主題籌備中，最後以報名時公告為準。</p>
+  <p class="lead">第二天上午是四堂專題講座（每堂約 1 小時），下午是動態體驗；最後一天每個小組都有上台的成果表演時段。講師陸續公布，最後以報名時公告為準。</p>
+  <h3 style="font-size:22px;font-weight:900;margin:24px 0 14px">上午專題講座</h3>
   <div class="ws" id="wsList"></div>
   <h3 style="font-size:22px;font-weight:900;margin:36px 0 14px">下午動態體驗</h3>
   <div class="two">
    <div class="card"><span class="tag">體驗＋成果表演</span><h3>街舞</h3><p>基礎舞蹈體驗，最後一天上台表演。</p></div>
    <div class="card"><span class="tag">體驗＋成果表演</span><h3>青宣好聲音</h3><p>歌唱技巧體驗，最後一天上台表演。</p></div>
+   <div class="card"><span class="tag">體驗</span><h3>匹克球</h3><p>講師即將公布</p></div>
+   <div class="card"><span class="tag">體驗</span><h3>籃球三對三</h3><p>講師即將公布</p></div>
   </div>
  </div>
 </section>
@@ -218,6 +221,7 @@ footer p{margin:0;font-size:15px}
      <dt>備註</dt><dd>請註明「青宣報名費」與教會名稱</dd>
     </dl>
     <p style="margin:16px 0 0;color:var(--soft)">未滿 18 歲的學員，請一併繳交家長同意書。</p>
+    <p style="margin:8px 0 0;color:var(--soft)">教會用紙本統一收集報名的，可以拍照傳給大會，由同工代為填寫。</p>
    </div>
   </div>
   <div class="go">
@@ -248,6 +252,7 @@ footer p{margin:0;font-size:15px}
    <ol class="tips">
     <li>住宿玉神會館，男女分樓層；請自備盥洗用品、個人藥品與保暖衣物。</li>
     <li>為響應環保，請自備水杯（壺）。</li>
+    <li>大學生如要參加，須先完成輔導訓練，擔任小隊長。</li>
     <li>未滿 18 歲的學員，請務必繳交家長同意書。</li>
     <li>活動期間請遵守大會作息與住宿規定，聽從值星與輔導同工安排。</li>
     <li>交通與接駁方式即將公布。</li>
@@ -256,7 +261,7 @@ footer p{margin:0;font-size:15px}
   <div class="box">
    <span class="tag ai">籌備中</span>
    <h3>大會 AI 助理</h3>
-   <p style="margin:0;color:var(--soft)">我們正在準備一位大會 AI 助理：聽完專講後，可以用它整理講員的重點、繼續反思與回應。使用方式會在大會前公布。</p>
+   <p style="margin:0;color:var(--soft)">我們正在準備一位大會 AI 助理：大會手冊上會有 QR code，每場專講後，AI 助理會依照講員的內容問你三個問題；回答完，再和小隊輔導一起討論。使用方式會在大會前公布。</p>
   </div>
  </div>
 </section>
@@ -267,7 +272,7 @@ footer p{margin:0;font-size:15px}
   <div><h3>承辦單位</h3><p>台灣基督長老教會 阿美中會、東美中會、西美中會 青年校園事工部</p></div>
   <div><h3>補助單位</h3><p>原住民族委員會、花蓮縣政府</p></div>
  </div>
- <div class="wrap"><p class="small">本頁為籌備中版本，講員、帳號與截止日將陸續更新。聯絡窗口即將公布。<br>最後更新：2026/12/6</p></div>
+ <div class="wrap"><p class="small">本頁為籌備中版本，講員、帳號與截止日將陸續更新。聯絡窗口即將公布。<br>最後更新：2026/12/15</p></div>
 </footer>
 
 <script>
@@ -276,19 +281,19 @@ const REG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEUfRNgbyTODLvsc5JyNP
 const LIST_URL = "https://script.google.com/macros/s/AKfycbxrrAJpkC0JDZgw_zYBjyquVt5IjYTzKtv66S6iJd2FOdaNojGO5RWDLDzDD6y17fwX/exec"; // 報名名單（只回傳遮名資料）
 // k＝命題標籤、t＝標題、q＝核心問題（皆為暫定）
 const talks=[
- {n:"專講一",k:"死亡",t:"人生只有一次的話",q:"如果終點一定會來，今天的你，要為誰而活？",w:"第一天 2/27（六）19:30"},
- {n:"專講二",k:"自由",t:"你要事奉誰？",q:"你以為自己很自由，其實你正被什麼牽著走？",w:"第二天 2/28（日）09:30"},
- {n:"專講三",k:"孤獨",t:"你不是一個人",q:"當你最孤單的時候，你第一個想找的是誰，還是哪一個 App？",w:"第二天 2/28（日）19:30"},
- {n:"專講四",k:"無意義感",t:"然後呢？",q:"考上好學校、被很多人按讚、賺到錢——然後呢？",w:"第三天 3/1（一）09:30"}
+ {n:"專講一",k:"孤獨",t:"你不是一個人",q:"當你最孤單的時候，你第一個想找的是誰，還是哪一個 App？",w:"第一天 2/27（六）19:30"},
+ {n:"專講二",k:"無意義感",t:"然後呢？",q:"考上好學校、被很多人按讚、賺到錢——然後呢？",w:"第二天 2/28（日）09:30"},
+ {n:"專講三",k:"死亡",t:"人生只有一次的話",q:"如果終點一定會來，今天的你，要為誰而活？",w:"第二天 2/28（日）19:30"},
+ {n:"專講四",k:"自由",t:"你要事奉誰？",q:"你以為自己很自由，其實你正被什麼牽著走？",w:"第三天 3/1（一）09:30"}
 ];
 const ws=[
- ["A","敬拜服事訓練"],["B","家庭溝通訓練"],["C","情緒管理訓練"],
- ["D","領袖裝備訓練"],["E","Ai 實作"],["F","Alpha 福音分享"]
+ ["A","敬拜服事"],["B","運動教會我的事（心理韌性）"],
+ ["C","手機成飲（宣教故事）"],["D","教育：為什麼要唸書"]
 ];
 const plan=[
- {l:"第一天",sub:"2/27（六）",meal:["","","18:00"],am:[],pm:["13:00 報到","開會禮拜","小組：建立關係","入住玉神會館"],ev:["敬拜讚美","*專講一：人生只有一次的話","小組分享與晚禱"]},
- {l:"第二天",sub:"2/28（日）",meal:["07:30","12:00","18:00"],am:["小組晨禱","敬拜讚美","*專講二：你要事奉誰？","工作坊（靜態）"],pm:["動態體驗：街舞・青宣好聲音","小組時間"],ev:["敬拜讚美","*專講三：你不是一個人","成果表演練習","小組分享與晚禱"]},
- {l:"第三天",sub:"3/1（一，補假）",meal:["07:30","12:30",""],am:["小組晨禱","敬拜讚美","*專講四：然後呢？","成果表演","*回應與立志"],pm:["差遣禮拜","午餐後賦歸"],ev:[]}
+ {l:"第一天",sub:"2/27（六）",meal:["","","18:00"],am:[],pm:["13:00 報到","開會禮拜","小組：建立關係","入住玉神會館"],ev:["敬拜讚美","*專講一：你不是一個人","小組分享與晚禱"]},
+ {l:"第二天",sub:"2/28（日）",meal:["07:30","12:00","18:00"],am:["小組晨禱","敬拜讚美","*專講二：然後呢？","專題講座"],pm:["動態體驗：街舞・青宣好聲音・匹克球・籃球三對三","小組時間"],ev:["敬拜讚美","*專講三：人生只有一次的話","成果表演練習","小組分享與晚禱"]},
+ {l:"第三天",sub:"3/1（一，補假）",meal:["07:30","12:30",""],am:["小組晨禱","敬拜讚美","*專講四：你要事奉誰？","成果表演","*回應與立志"],pm:["差遣禮拜","午餐後賦歸"],ev:[]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("talkList").innerHTML=talks.map(x=>`<div class="card"><span class="tag">${esc(x.k)}</span><p class="talk-no">${esc(x.n)}・暫定</p><h3>${esc(x.t)}</h3><p class="q">${esc(x.q)}</p><p>講員即將公布</p><p class="when">${esc(x.w)}</p></div>`).join("");
